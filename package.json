@@ -1,0 +1,120 @@
+{
+	"name": "clix-ai",
+	"version": "0.0.1",
+	"license": "MIT",
+	"bin": {
+		"clix": "dist/index.js"
+	},
+	"type": "module",
+	"engines": {
+		"node": ">=20"
+	},
+	"scripts": {
+		"build": "tsc",
+		"dev": "tsc --watch",
+		"build:test": "tsc -p tsconfig.test.json",
+		"test": "pnpm build:test && prettier --check . && xo && ava",
+		"prepare": "husky"
+	},
+	"files": [
+		"dist"
+	],
+	"description": "A CLI tool that converts natural language to terminal commands using AI.",
+	"keywords": [
+		"cli",
+		"ai",
+		"terminal",
+		"assistant",
+		"ink",
+		"productivity"
+	],
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/thangaram611/clix.git"
+	},
+	"bugs": {
+		"url": "https://github.com/thangaram611/clix/issues"
+	},
+	"homepage": "https://github.com/thangaram611/clix#readme",
+	"author": {
+		"name": "Thangaram",
+		"email": "thangaram611@gmail.com",
+		"url": "https://github.com/thangaram611"
+	},
+	"dependencies": {
+		"@ai-sdk/google": "^2.0.44",
+		"@ai-sdk/openai": "^2.0.77",
+		"@openrouter/ai-sdk-provider": "^1.4.0",
+		"ai": "^5.0.107",
+		"clipboardy": "^5.0.1",
+		"conf": "^15.0.2",
+		"default-shell": "^2.2.0",
+		"execa": "^9.6.1",
+		"husky": "^9.1.7",
+		"ink": "^6.5.1",
+		"ink-select-input": "^6.2.0",
+		"ink-spinner": "^5.0.0",
+		"ink-text-input": "^6.0.0",
+		"meow": "^14.0.0",
+		"ollama-ai-provider-v2": "^1.5.5",
+		"os-name": "^6.1.0",
+		"partial-json": "^0.1.7",
+		"react": "^19.2.1"
+	},
+	"devDependencies": {
+		"@ava/typescript": "^6.0.0",
+		"@sindresorhus/tsconfig": "^8.1.0",
+		"@types/node": "^24.10.1",
+		"@types/react": "^19.2.7",
+		"@vdemedes/prettier-config": "^2.0.1",
+		"ava": "^6.4.1",
+		"chalk": "^5.6.2",
+		"eslint-config-xo-react": "^0.29.0",
+		"eslint-plugin-react": "^7.37.5",
+		"eslint-plugin-react-hooks": "^7.0.1",
+		"ink-testing-library": "^4.0.0",
+		"prettier": "^3.7.4",
+		"typescript": "^5.9.3",
+		"xo": "^1.2.3"
+	},
+	"ava": {
+		"typescript": {
+			"extensions": [
+				"ts",
+				"tsx"
+			],
+			"rewritePaths": {
+				"test/": "dist-test/test/"
+			},
+			"compile": false
+		}
+	},
+	"xo": {
+		"ignores": [
+			"dist/**",
+			"dist-test/**"
+		],
+		"prettier": true,
+		"semicolon": true,
+		"rules": {
+			"react/prop-types": "off",
+			"n/prefer-global/process": "off",
+			"@typescript-eslint/no-unsafe-call": "off",
+			"@typescript-eslint/no-unsafe-assignment": "off",
+			"@typescript-eslint/naming-convention": "off",
+			"@typescript-eslint/consistent-type-definitions": "off",
+			"@typescript-eslint/consistent-type-imports": "off",
+			"@typescript-eslint/no-confusing-void-expression": "off",
+			"unicorn/prefer-optional-catch-binding": "off",
+			"unicorn/text-encoding-identifier-case": "off",
+			"unicorn/no-array-for-each": "off",
+			"@typescript-eslint/prefer-nullish-coalescing": "off",
+			"@typescript-eslint/no-unsafe-argument": "off",
+			"@typescript-eslint/no-floating-promises": "off",
+			"promise/prefer-await-to-then": "off",
+			"@typescript-eslint/member-ordering": "off",
+			"@typescript-eslint/no-restricted-types": "off"
+		}
+	},
+	"prettier": "@vdemedes/prettier-config"
+}
